@@ -189,6 +189,72 @@ section{position:relative;z-index:2}
 .timeline-company{color:var(--accent2);font-size:0.9rem;font-weight:500;margin-bottom:0.25rem}
 .timeline-date{color:var(--muted);font-size:0.8rem;margin-bottom:0.75rem}
 .timeline-desc{color:var(--muted);font-size:0.9rem;line-height:1.7}
+  /* PROJECTS */
+#projects{padding:6rem 4rem;max-width:1200px;margin:0 auto}
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1.5rem}
+.project-card{
+  background:var(--card);border:1px solid var(--border);border-radius:16px;
+  padding:1.75rem;transition:all 0.3s;cursor:none;
+  position:relative;overflow:hidden;
+}
+.project-card::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(124,58,237,0.05),rgba(6,182,212,0.05));
+  opacity:0;transition:opacity 0.3s;
+}
+.project-card:hover::before{opacity:1}
+.project-card:hover{border-color:rgba(124,58,237,0.4);transform:translateY(-4px);box-shadow:0 10px 40px rgba(124,58,237,0.12)}
+.project-icon{
+  width:44px;height:44px;border-radius:10px;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.2rem;margin-bottom:1rem;
+}
+.project-name{font-family:'Syne',sans-serif;font-size:1.15rem;font-weight:700;margin-bottom:0.5rem}
+.project-desc{color:var(--muted);font-size:0.9rem;line-height:1.6;margin-bottom:1rem}
+.project-tags{display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:1.25rem}
+.project-tag{
+  padding:0.25rem 0.7rem;border-radius:50px;font-size:0.7rem;font-weight:600;
+  background:rgba(6,182,212,0.12);color:#67e8f9;border:1px solid rgba(6,182,212,0.3);
+}
+.project-links{display:flex;gap:0.75rem}
+.project-link{
+  font-size:0.85rem;font-weight:600;color:var(--text);text-decoration:none;
+  display:flex;align-items:center;gap:0.4rem;transition:color 0.2s;
+}
+.project-link:hover{color:var(--accent2)}
+<!-- CERTIFICATIONS -->
+<section id="certs">
+  <div class="section-label">Certifications</div>
+  <h2 class="section-title reveal">Always learning.</h2>
+  <div class="certs-grid">
+    <div class="cert-card reveal">
+      <div class="cert-icon">🧠</div>
+      <div class="cert-name">Understanding Prompt Engineering</div>
+      <span class="cert-badge">AI</span>
+    </div>
+    <div class="cert-card reveal">
+      <div class="cert-icon">☁️</div>
+      <div class="cert-name">Cloud Computing and AWS Fundamentals</div>
+      <span class="cert-badge">Cloud</span>
+    </div>
+    <div class="cert-card reveal">
+      <div class="cert-icon">✨</div>
+      <div class="cert-name">Getting Started with Generative AI</div>
+      <span class="cert-badge">GenAI</span>
+    </div>
+    <div class="cert-card reveal">
+      <div class="cert-icon">💻</div>
+      <div class="cert-name">HackXtract Hackathon</div>
+      <span class="cert-badge">Hackathon</span>
+    </div>
+    <div class="cert-card reveal">
+      <div class="cert-icon">🚀</div>
+      <div class="cert-name">Hack4Us — Prototype / Code Submission</div>
+      <span class="cert-badge">Hackathon</span>
+    </div>
+  </div>
+</section>
 
 /* CERTIFICATIONS */
 #certs{padding:6rem 4rem;max-width:1200px;margin:0 auto}
@@ -279,7 +345,8 @@ footer{
   <ul class="nav-links">
     <li><a href="#about">About</a></li>
     <li><a href="#experience">Experience</a></li>
-    <li><a href="#certs">Certifications</a></li>
+<li><a href="#projects">Projects</a></li>
+<li><a href="#certs">Certifications</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
 </nav>
@@ -399,39 +466,30 @@ footer{
     </div>
   </div>
 </section>
-
-<!-- CERTIFICATIONS -->
-<section id="certs">
-  <div class="section-label">Certifications</div>
-  <h2 class="section-title reveal">Always learning.</h2>
-  <div class="certs-grid">
-    <div class="cert-card reveal">
-      <div class="cert-icon">🧠</div>
-      <div class="cert-name">Understanding Prompt Engineering</div>
-      <span class="cert-badge">AI</span>
-    </div>
-    <div class="cert-card reveal">
-      <div class="cert-icon">☁️</div>
-      <div class="cert-name">Cloud Computing and AWS Fundamentals</div>
-      <span class="cert-badge">Cloud</span>
-    </div>
-    <div class="cert-card reveal">
-      <div class="cert-icon">✨</div>
-      <div class="cert-name">Getting Started with Generative AI</div>
-      <span class="cert-badge">GenAI</span>
-    </div>
-    <div class="cert-card reveal">
-      <div class="cert-icon">💻</div>
-      <div class="cert-name">HackXtract Hackathon</div>
-      <span class="cert-badge">Hackathon</span>
-    </div>
-    <div class="cert-card reveal">
-      <div class="cert-icon">🚀</div>
-      <div class="cert-name">Hack4Us — Prototype / Code Submission</div>
-      <span class="cert-badge">Hackathon</span>
+  <!-- PROJECTS -->
+<section id="projects">
+  <div class="section-label">Projects</div>
+  <h2 class="section-title reveal">Things I've shipped.</h2>
+  <div class="projects-grid">
+    <div class="project-card reveal">
+      <div class="project-icon">🕸️</div>
+      <div class="project-name">Dead Link Watchdog</div>
+      <div class="project-desc">Full-stack tool that monitors saved links for downtime or content changes and auto-archives them via the Internet Archive API. Built content-diffing logic to separate real changes from noise, and implemented authenticated async job polling for the archiving integration.</div>
+      <div class="project-tags">
+        <span class="project-tag">Node.js</span>
+        <span class="project-tag">Express</span>
+        <span class="project-tag">React</span>
+        <span class="project-tag">SQLite</span>
+      </div>
+      <div class="project-links">
+        <a href="https://dead-link-watchdog.onrender.com" target="_blank" class="project-link">🔗 Live Demo</a>
+        <a href="https://github.com/saanchioberoi/dead-link-watchdog" target="_blank" class="project-link">💻 GitHub</a>
+      </div>
     </div>
   </div>
 </section>
+  
+
 
 <!-- CONTACT -->
 <section id="contact">
